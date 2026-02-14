@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Comic Sans MS', cursive; }
+body {
+  height:100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.container {
+  text-align:center;
+  background: rgba(255,255,255,0.25);
+  padding:30px 50px;
+  border-radius:25px;
+  backdrop-filter: blur(10px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  z-index:10;
+}
+h1 { color:white; font-size:2.8rem; margin:15px 0; }
+#bubuTop { width:150px; }
+.buttons { position:relative; height:120px; margin-top:20px; }
+button {
+  padding:15px 40px; font-size:1.2rem; border:none; border-radius:30px; cursor:pointer; position:absolute; transition:0.3s;
+}
+#yes { background:#ff2e63; color:white; left:25%; }
+#no { background:white; color:#ff2e63; left:55%; }
+#text { margin-top:20px; font-size:1.5rem; color:white; min-height:60px; }
+#finalMsg { display:none; font-size:2.2rem; color:white; margin-top:20px; text-align:center; }
+
+/* Floating hearts */
+.heart {
+  position:absolute; width:20px; height:20px; background:red; transform:rotate(45deg); animation:float 8s linear infinite; opacity:0.7;
+}
+.heart::before, .heart::after {
+  content:""; position:absolute; width:20px; height:20px; background:red; border-radius:50%;
+}
+.heart::before { top:-10px; left:0; }
+.heart::after { left:-10px; top:0; }
+@keyframes float { 0% { bottom:-50px; } 100% { bottom:110%; } }
+
+/* Bubu pop animation */
+.bubuPop {
+  position:absolute; width:100px; animation: pop 1s ease;
+}
+@keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+</style>
+</head>
+<body>
+
+<!-- Romantic Music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <img id="bubuTop" src="https://media.tenor.com/2roX3uxz_68AAAAC/bubu-dudu-love.gif">
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div id="text"></div>
+  <div id="finalMsg">
+    I knew you would say YES 😘💘<br>
+    Meet You Soon Babu ❤️🎈
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const text = document.getElementById("text");
+const finalMsg = document.getElementById("finalMsg");
+
+const cuteLines = [
+  "Aww Babu, don’t break my heart like that 🥺💔",
+  "Are you sure? My heart is already yours 😭❤️",
+  "Even BUBU is crying now... look what you did 😢",
+  "If you say no, who will I love then? 😞",
+  "Come on, I’m made only for you 😘",
+  "My day starts with you and ends with you 💕",
+  "Stop teasing me Babu 😭 I love you!",
+  "Look at all these hearts… they belong to you ❤️",
+  "Say yes and I’ll give you unlimited hugs 🤗",
+  "Okay last chance… my heart is on its knees 🛐❤️"
+];
+
+let count = 0;
+
+// No button click
+noBtn.addEventListener("click", () => {
+  text.innerText = cuteLines[count % cuteLines.length];
+  count++;
+
+  // Add new BUBU GIF
+  const bubu = document.createElement("img");
+  bubu.src = "https://media.tenor.com/2roX3uxz_68AAAAC/bubu-dudu-love.gif";
+  bubu.className = "bubuPop";
+  bubu.style.left = Math.random() * 80 + "vw";
+  bubu.style.top = Math.random() * 70 + "vh";
+  document.body.appendChild(bubu);
+});
+
+// Yes button
+yesBtn.addEventListener("click", () => {
+  finalMsg.style.display = "block";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+  text.innerText = "";
+
+  // Celebration hearts
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+  }
+});
+
+// Initial floating hearts
+for (let i = 0; i < 25; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
